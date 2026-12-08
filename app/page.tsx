@@ -1,7 +1,6 @@
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import WhatsAppFlotante from '@/components/WhatsAppFlotante';
-import Intro from '@/components/efectos/Intro';
 import Beneficios from '@/components/secciones/Beneficios';
 import Casos from '@/components/secciones/Casos';
 import Cta from '@/components/secciones/Cta';
@@ -21,7 +20,7 @@ const datosEstructurados = {
   name: 'Andamio Web',
   url: 'https://andamioweb.com/',
   image: 'https://andamioweb.com/og.png',
-  description: 'Diseño y desarrollo de landings empresariales, tiendas online y webs con sistema de reservas para negocios de Uruguay.',
+  description: 'Páginas web y tiendas online por cuota mensual, sin inversión inicial, para negocios de Uruguay.',
   telephone: '+59894331117',
   address: { '@type': 'PostalAddress', addressLocality: 'Montevideo', addressCountry: 'UY' },
   areaServed: [
@@ -40,7 +39,6 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados).replace(/</g, '\\u003c') }}
       />
-      <Intro />
       <Navbar />
       <main>
         {/* Los fondos se alternan oscuro y claro: el orden importa. */}

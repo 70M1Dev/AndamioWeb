@@ -26,15 +26,18 @@ export const NAV = [
 export type Beneficio = { dibujo: 'diseno' | 'celular' | 'whatsapp' | 'soporte'; titulo: string; texto: string };
 
 export const BENEFICIOS: Beneficio[] = [
-  { dibujo: 'diseno', titulo: 'Diseño a medida', texto: 'Con tu identidad, tus colores y tus fotos. Nada de plantillas genéricas.' },
+  { dibujo: 'diseno', titulo: 'Con tu marca', texto: 'Tus colores, tu logo y tus fotos sobre una base probada, rápida y lista en días.' },
   { dibujo: 'celular', titulo: 'Primero el celular', texto: 'La mayoría de tus clientes te va a ver desde el teléfono.' },
   { dibujo: 'whatsapp', titulo: 'WhatsApp integrado', texto: 'Consultas y pedidos que llegan directo a tu WhatsApp.' },
-  { dibujo: 'soporte', titulo: 'Soporte con tickets', texto: 'Tenés tu área de clientes para pedir cambios y seguir cada pedido.' },
+  { dibujo: 'soporte', titulo: 'Cambios incluidos', texto: 'Pedís los cambios del mes desde tu área de clientes y seguís cada pedido.' },
 ];
 
+// Planes con cuota mensual, sin pago inicial. Precios en pesos uruguayos.
+// `destacado` lleva el borde de luz.
 export type Plan = {
   nombre: string;
-  icono: 'landing' | 'tienda' | 'reservas';
+  icono: 'landing' | 'tienda';
+  precio: number;
   bajada: string;
   items: string[];
   destacado?: boolean;
@@ -42,63 +45,78 @@ export type Plan = {
 
 export const PLANES: Plan[] = [
   {
-    nombre: 'Landing empresarial',
+    nombre: 'Web Básica',
     icono: 'landing',
-    bajada: 'Para presentar tu empresa, servicio o emprendimiento en una sola página.',
+    precio: 990,
+    bajada: 'Para presentar tu negocio en una sola página.',
     items: [
       'Una página con todas tus secciones',
-      'Diseño adaptado a celular',
-      'Botón de WhatsApp y formulario de contacto',
-      'Mapa de ubicación',
-      'Boceto gratis en 24 hs',
+      'Botón de WhatsApp y mapa de ubicación',
+      'Dirección tunegocio.andamioweb.com, o tu dominio si ya tenés',
+      '1 cambio por mes',
+      'Hosting y soporte incluidos',
     ],
   },
   {
     nombre: 'Tienda online',
     icono: 'tienda',
-    bajada: 'Para vender tus productos las 24 horas.',
+    precio: 1490,
+    bajada: 'Para vender y cobrar online las 24 horas.',
     destacado: true,
     items: [
-      'Catálogo con buscador y filtros',
-      'Carrito, checkout y control de stock',
-      'Métodos de pago, con tarjeta por Mercado Pago',
-      'Cupones de descuento y costos de envío',
-      'Panel para gestionar productos, stock y pedidos',
-      'Boceto gratis en 48 hs',
-    ],
-  },
-  {
-    nombre: 'Web + Sistema de reservas',
-    icono: 'reservas',
-    bajada: 'Para que tus clientes reserven turnos solos, a cualquier hora.',
-    items: [
-      'Web con tus servicios, equipo y contacto',
-      'Agenda online con tus días y horarios',
-      'Confirmación de reservas por WhatsApp o correo',
-      'Panel para ver, mover y cancelar turnos',
-      'Bloqueo de feriados, vacaciones y horarios',
-      'Boceto gratis en 48 hs',
+      'Hasta 50 productos',
+      'Cobro con tarjeta por Mercado Pago, directo a tu cuenta',
+      'Stock que se descuenta solo con cada venta',
+      'Panel para productos, stock y pedidos',
+      'Cupones de descuento y zonas de envío',
+      'Dominio .com propio incluido, a tu nombre',
+      'IA que arma la ficha con tu foto y precio, y te manda un reporte mensual de ventas',
+      '1 cambio por mes',
     ],
   },
 ];
 
-// Lo que mueve el presupuesto de cada plan. Se muestra debajo de las tarjetas.
-export const FACTORES = [
-  { titulo: 'Diseño', texto: 'Cuánto trabajo de diseño lleva: desde adaptar una estructura probada hasta una identidad visual pensada de cero.' },
-  { titulo: 'Tecnología', texto: 'HTML estático, liviano y rápido, o React para sitios con más interacción y contenido que cambia.' },
-  { titulo: 'Visuales', texto: 'Animaciones, efectos al hacer scroll, escenas 3D o ilustraciones: cuánto querés que se mueva y sorprenda.' },
-  { titulo: 'Contenido', texto: 'Cantidad de secciones y productos, y si los textos y las fotos los traés vos o los armamos nosotros.' },
+// Las condiciones que hacen posible "sin inversión inicial". Van arriba de los planes.
+export const CONDICIONES = [
+  { titulo: 'Sin pago inicial', texto: 'El boceto y la construcción no se cobran. Empezás a pagar el mes en que publicamos tu web.' },
+  { titulo: 'Mínimo 6 meses', texto: 'Después cancelás cuando quieras, avisando con 30 días.' },
+  { titulo: 'El dominio es tuyo', texto: 'Se registra a tu nombre. Si un día te vas, te lo llevás.' },
+  { titulo: 'Podés quedarte con la web', texto: 'Desde el mes 12 la comprás con un pago único y pasa a ser 100 % tuya.' },
 ];
 
-export const AGREGADOS = [
-  'Secciones o páginas adicionales',
-  'Avisos de pedidos por WhatsApp',
-  'Carga de productos',
-  'Redacción de textos y fotos',
-  'Diseño de logo',
-  'Dominio y hosting',
+// Lo que trae cualquier plan, sin costo extra.
+export const INCLUIDO = [
+  'Hosting rápido y seguro (HTTPS)',
+  'Soporte desde tu área de clientes',
+  'Diseño pensado primero para el celular',
+  'Boceto gratis antes de empezar',
+];
+
+// Agregado con IA: la tercera tarjeta de Planes. Vive en el panel de la tienda
+// (lo usa el dueño, no sus clientes), así que se suma solo a la Tienda online.
+// El piloto es el panel de Lupa Ecoart. `proximamente` muestra la etiqueta mientras no esté listo.
+export const ASISTENTE_IA = {
+  nombre: 'Asistente con IA',
+  precio: 390,
+  bajada: 'Un asistente en tu panel que te ayuda a manejar tu tienda.',
+  sumadoA: 'Sumado a la cuota de la Tienda online',
+  proximamente: false,
+  items: [
+    'Pedís cambios escribiendo, como "subí 10 % los cuadernos"',
+    'Nada se aplica sin que lo confirmes',
+    'Te arma el mensaje de WhatsApp para cada pedido',
+    'Te escribe las descripciones de tus productos',
+    'Te resume cómo viene la tienda',
+  ],
+};
+
+export const OTROS_AGREGADOS = [
+  'Más productos: $490 por mes cada 50',
+  'Cambios extra',
+  'Reservas de turnos',
+  'Sistemas a medida',
   'Correos con tu dominio',
-  'Mantenimiento mensual',
+  'Diseño de logo',
 ];
 
 // Trabajos de la sección Casos. Para sacar uno, se borra su bloque entero.
@@ -177,33 +195,41 @@ export const DEMO_CAPITULOS = [
 ];
 
 export const PROCESO = [
-  { titulo: 'Charlamos', texto: 'Por WhatsApp, videollamada o en persona. Nos contás qué hacés, qué necesitás y qué mostrás o vendés.' },
+  { titulo: 'Charlamos', texto: 'Por WhatsApp, videollamada o en persona. Nos contás qué hacés y qué querés mostrar o vender.' },
   { titulo: 'Boceto gratis', texto: 'En 24 a 48 horas te mostramos la primera vista de tu página. Sin costo y sin compromiso.' },
-  { titulo: 'Presupuesto', texto: 'Con el boceto a la vista, elegimos el plan, armamos un presupuesto por todo el conjunto y cerramos fecha de entrega.' },
-  { titulo: 'Construcción', texto: 'Armamos la web, cargamos el contenido, la ajustamos con tus comentarios y probamos todo.' },
-  { titulo: 'Lanzamiento', texto: 'Publicamos la página a tu nombre y seguimos comunicados mediante el soporte desde tu panel.' },
+  { titulo: 'Elegís tu plan', texto: 'Con el boceto a la vista, elegís el plan que te sirve. Todavía no pagás nada.' },
+  { titulo: 'Construcción', texto: 'Armamos la web, cargamos tu contenido y la ajustamos con tus comentarios.' },
+  { titulo: 'Publicamos', texto: 'Tu web sale online y recién ahí empezás a pagar la cuota. Los cambios los pedís desde tu panel.' },
 ];
 
 export const FAQ = [
   {
-    p: '¿El boceto tiene costo?',
-    r: 'No. Te mostramos cómo se vería la primera vista de tu página antes de pedirte nada. Si te gusta, armamos el presupuesto; si no, no pasa nada.',
+    p: '¿Tengo que pagar algo para empezar?',
+    r: 'No. El boceto y la construcción no se cobran. Empezás a pagar la cuota el mes en que publicamos tu web.',
   },
   {
-    p: '¿El presupuesto incluye dominio y hosting?',
-    r: 'No, se cotizan aparte. Si ya tenés, usamos los tuyos; si no, te ayudamos a contratarlos a tu nombre para que siempre sean tuyos.',
+    p: '¿Qué incluye la cuota mensual?',
+    r: 'El hosting, la seguridad, el soporte desde tu área de clientes y los cambios de tu plan cada mes. En la Tienda online también el dominio .com.',
   },
   {
-    p: '¿Cuánto tarda en estar lista?',
-    r: 'El boceto de tu página está listo en 24 a 48 horas, y es gratis. Después definimos juntos el plazo para publicarla.',
+    p: '¿Puedo cancelar cuando quiera?',
+    r: 'El mínimo es de 6 meses. Después cancelás cuando quieras, avisando con 30 días de anticipación.',
+  },
+  {
+    p: '¿De quién es el dominio? ¿Y la web?',
+    r: 'El dominio siempre se registra a tu nombre. La web es parte del servicio mientras pagás la cuota, y desde el mes 12 podés comprarla con un pago único para que sea 100 % tuya.',
   },
   {
     p: '¿Cómo se paga?',
-    r: '50 % para empezar y 50 % antes de publicar. Aceptamos efectivo, transferencia bancaria, Mercado Pago y PayPal.',
+    r: 'Por mes, con débito automático de Mercado Pago o por transferencia bancaria.',
   },
   {
-    p: '¿Qué pasa si necesito cambios después?',
-    r: 'Abrís un ticket desde tu área de clientes y evaluamos el pedido según la escala del cambio. Si es un cambio grande, te lo cotizamos.',
+    p: '¿Las ventas de mi tienda pagan comisión?',
+    r: 'A nosotros no. Los cobros entran directo a tu cuenta de Mercado Pago y solo pagás lo que cobra Mercado Pago.',
+  },
+  {
+    p: '¿La IA puede cambiar cosas de mi tienda sola?',
+    r: 'No. Te propone el cambio y solo se aplica cuando tocás Confirmar. Tus clientes no hablan con la IA: es una herramienta para vos, dentro de tu panel.',
   },
   {
     p: '¿Trabajan con negocios de todo Uruguay?',

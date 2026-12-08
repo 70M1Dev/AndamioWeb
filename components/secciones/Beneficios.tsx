@@ -4,7 +4,6 @@ import { motion, useInView } from 'motion/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import IconoWhatsApp from '../IconoWhatsApp';
 import Reveal from '../efectos/Reveal';
-import Spotlight from '../efectos/Spotlight';
 import { BENEFICIOS, type Beneficio } from '@/lib/datos';
 
 // Cada beneficio lleva un dibujo animado en vez de un ícono. Son decorativos:
@@ -62,7 +61,6 @@ function DibujoDiseno() {
 function DibujoCelular() {
   return (
     <div className="flex h-full items-end justify-center">
-      <div className="absolute bottom-0 left-1/2 h-56 w-56 -translate-x-1/2 translate-y-1/3 rounded-full bg-[radial-gradient(closest-side,rgb(245_180_0/.22),transparent)]" />
       <div className="relative -mb-5 h-[calc(100%+0.5rem)] w-32 overflow-hidden rounded-t-[1.5rem] border-[3px] border-b-0 border-white/15 bg-ink-950 px-2.5 pt-2.5 shadow-2xl shadow-black/40">
         <span className="mx-auto block h-1.5 w-10 rounded-full bg-white/15" />
         <div className="mt-3 animate-desliza space-y-2">
@@ -153,8 +151,6 @@ const ANCHAS: Beneficio['dibujo'][] = ['diseno', 'soporte'];
 
 export default function Beneficios() {
   return (
-    // overflow-hidden: la entrada en 3D agranda la tarjeta proyectada y, sin el
-    // recorte, en celular aparece scroll horizontal.
     <section className="relative overflow-hidden bg-ink-950 text-white">
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
         <Reveal className="mb-12 max-w-2xl">
@@ -167,18 +163,9 @@ export default function Beneficios() {
           {BENEFICIOS.map((b, i) => {
             const Dibujo = DIBUJOS[b.dibujo];
             return (
-              <motion.div
-                key={b.titulo}
-                className={ANCHAS.includes(b.dibujo) ? 'lg:col-span-2' : undefined}
-                initial={{ opacity: 0, y: 60, rotateX: 25 }}
-                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.8, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                style={{ transformPerspective: 800 }}
-              >
-                <Spotlight className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.03] p-2.5">
-                  <div aria-hidden="true" className="relative h-52 overflow-hidden rounded-[1.1rem] bg-white/[0.04]">
-                    <div className="scaffold-bg absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+              <Reveal key={b.titulo} delay={i * 0.06} className={ANCHAS.includes(b.dibujo) ? 'lg:col-span-2' : undefined}>
+                <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-2.5">
+                  <div aria-hidden="true" className="relative h-52 overflow-hidden rounded-xl bg-white/[0.04]">
                     <div className="relative h-full p-5">
                       <Dibujo />
                     </div>
@@ -187,8 +174,8 @@ export default function Beneficios() {
                     <h3 className="text-lg font-semibold">{b.titulo}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-white/60">{b.texto}</p>
                   </div>
-                </Spotlight>
-              </motion.div>
+                </div>
+              </Reveal>
             );
           })}
         </div>

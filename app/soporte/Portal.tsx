@@ -4,7 +4,6 @@ import { motion } from 'motion/react';
 import Link from 'next/link';
 import { useRef } from 'react';
 import { LogoMarca } from '@/components/Logo';
-import Magnetico from '@/components/efectos/Magnetico';
 import { PANEL_URL, wa } from '@/lib/datos';
 
 const entrar = (i: number) => ({
@@ -46,7 +45,7 @@ export default function Portal() {
           Área de clientes
         </motion.p>
         <motion.h1 {...entrar(1)} className="text-5xl font-extrabold leading-tight tracking-tight sm:text-6xl">
-          Tu portal de <span className="text-shine animate-shine">soporte</span>
+          Tu portal de <span className="text-beam-500">soporte</span>
         </motion.h1>
         <motion.p {...entrar(2)} className="mt-6 text-lg text-white/70">
           Acá accedés al área de soporte para abrir tickets y seguir el estado de tu web. Si tu panel ya está creado, iniciá sesión. Si todavía no lo tenés listo, escribinos por WhatsApp y lo activamos.
@@ -54,26 +53,26 @@ export default function Portal() {
 
         <motion.div {...entrar(3)} className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
           {PANEL_URL ? (
-            <Magnetico className="block">
-              <a href={PANEL_URL} className="block rounded-full bg-beam-500 px-8 py-4 font-semibold text-ink-900 shadow-[0_0_40px_-8px] shadow-beam-500 transition hover:bg-beam-400">
+            <div>
+              <a href={PANEL_URL} className="block rounded-full bg-beam-500 px-8 py-4 font-semibold text-ink-900 transition hover:bg-beam-400">
                 Iniciar sesión
               </a>
-            </Magnetico>
+            </div>
           ) : (
             <span aria-disabled="true" className="cursor-not-allowed rounded-full bg-beam-500 px-8 py-4 font-semibold text-ink-900 opacity-40">
               Iniciar sesión
             </span>
           )}
-          <Magnetico className="block">
+          <div>
             <a
               href={wa('¡Hola! Soy cliente y necesito soporte.')}
               target="_blank"
               rel="noopener"
-              className="block rounded-full border border-white/20 bg-white/5 px-8 py-4 font-semibold backdrop-blur transition hover:border-white/60"
+              className="block rounded-full border border-white/20 bg-white/5 px-8 py-4 font-semibold transition hover:border-white/60"
             >
               Contactanos por WhatsApp
             </a>
-          </Magnetico>
+          </div>
         </motion.div>
         {!PANEL_URL && <p className="mt-4 text-sm text-white/50">El panel todavía no está disponible.</p>}
 

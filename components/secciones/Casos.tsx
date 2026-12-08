@@ -1,9 +1,8 @@
 'use client';
 
-import { motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
+import { useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import Celular from '../Celular';
-import Magnetico from '../efectos/Magnetico';
 import Reveal from '../efectos/Reveal';
 import { CASOS, type Caso } from '@/lib/datos';
 import { reduceMotion } from '@/lib/scroll';
@@ -23,16 +22,10 @@ function Vitrina({ caso }: { caso: Caso }) {
     return () => clearInterval(t);
   }, [visible, elegida, caso.capturas.length]);
 
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const suave = useSpring(scrollYProgress, { stiffness: 80, damping: 20 });
-  const yCelular = useTransform(suave, [0, 1], [36, -36]);
-
   return (
     <div ref={ref}>
       <div className="relative rounded-[1.75rem] p-4 pb-9 sm:p-7 sm:pb-12 md:rounded-[2rem]" style={{ backgroundColor: caso.fondo }}>
-        <div aria-hidden="true" className="absolute inset-0 rounded-[inherit] bg-[radial-gradient(circle_at_30%_15%,#fff9,transparent_60%)]" />
-
-        <div className="relative mr-[13%] overflow-hidden rounded-xl bg-white shadow-2xl shadow-black/25 ring-1 ring-black/10 md:rounded-2xl">
+        <div className="relative mr-[13%] overflow-hidden rounded-xl bg-white shadow-lg shadow-black/10 ring-1 ring-black/10 md:rounded-2xl">
           <div aria-hidden="true" className="flex h-7 items-center gap-1.5 bg-ink-900 px-3 md:h-9 md:px-3.5">
             {['#F87171', '#F5B400', '#4ADE80'].map(c => (
               <span key={c} className="h-2 w-2 rounded-full md:h-2.5 md:w-2.5" style={{ backgroundColor: c }} />
@@ -55,13 +48,13 @@ function Vitrina({ caso }: { caso: Caso }) {
         </div>
 
         {/* El celular muestra la misma vista que la ventana */}
-        <motion.div style={{ y: yCelular }} className="absolute bottom-[-5%] right-[3%] w-[25%]">
+        <div className="absolute bottom-[-5%] right-[3%] w-[25%]">
           <Celular
             pantallas={caso.capturas.map(c => ({ src: c.movil, barra: c.barraMovil }))}
             activa={activa}
             etiqueta={`${caso.capturas[activa].nombre} de ${caso.nombre}, en un celular`}
           />
-        </motion.div>
+        </div>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -99,27 +92,20 @@ function Bloque({ caso, invertido }: { caso: Caso; invertido: boolean }) {
           <p className="mt-4 text-lg text-neutral-600">{caso.texto}</p>
         </Reveal>
         <ul className="mt-7 space-y-3.5">
-          {caso.puntos.map((punto, i) => (
-            <motion.li
-              key={punto}
-              className="flex gap-3"
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            >
+          {caso.puntos.map(punto => (
+            <li key={punto} className="flex gap-3">
               <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-beam-500 text-ink-900">
                 <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M3.5 8.5l3 3 6-7" />
                 </svg>
               </span>
               <span>{punto}</span>
-            </motion.li>
+            </li>
           ))}
         </ul>
         {caso.enlace && (
           <Reveal delay={0.2}>
-            <Magnetico className="mt-9 inline-block">
+            <div className="mt-9">
               <a
                 href={caso.enlace.href}
                 target="_blank"
@@ -129,7 +115,7 @@ function Bloque({ caso, invertido }: { caso: Caso; invertido: boolean }) {
                 {caso.enlace.texto}
                 <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
               </a>
-            </Magnetico>
+            </div>
           </Reveal>
         )}
       </div>

@@ -41,7 +41,6 @@ export default function Demo() {
 
   return (
     <section id="demo" className="relative overflow-hidden bg-ink-950 py-28 text-white">
-      <div aria-hidden="true" className="scaffold-bg absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-beam-400">Demo</p>
@@ -72,7 +71,7 @@ export default function Demo() {
                 onClick={() => video.current?.play().catch(() => {})}
                 className="group absolute inset-0 flex items-end justify-center pb-[4%] md:pb-[7%]"
               >
-                <span className="flex items-center gap-2.5 rounded-full bg-beam-500 py-1 pl-1 pr-4 text-[13px] font-semibold text-ink-900 shadow-[0_0_50px_-8px] shadow-beam-500 transition duration-300 group-hover:scale-105 group-hover:bg-beam-400 md:gap-3 md:py-2 md:pl-2 md:pr-7 md:text-base">
+                <span className="flex items-center gap-2.5 rounded-full bg-beam-500 py-1 pl-1 pr-4 text-[13px] font-semibold text-ink-900 shadow-lg shadow-black/30 transition group-hover:bg-beam-400 md:gap-3 md:py-2 md:pl-2 md:pr-7 md:text-base">
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink-900 text-beam-400 md:h-11 md:w-11">
                     <svg aria-hidden="true" viewBox="0 0 20 20" className="ml-0.5 h-3.5 w-3.5 md:h-5 md:w-5" fill="currentColor"><path d="M6 3.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2a.8.8 0 0 0-1.2.7z" /></svg>
                   </span>
@@ -106,7 +105,7 @@ export default function Demo() {
                       height={294}
                       loading="lazy"
                       decoding="async"
-                      className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 group-hover:opacity-100 ${actual === i ? 'opacity-100' : 'opacity-75'}`}
+                      className={`h-full w-full object-cover transition group-hover:opacity-100 ${actual === i ? 'opacity-100' : 'opacity-75'}`}
                     />
                     <span className="absolute bottom-1.5 right-1.5 rounded-md bg-ink-950/85 px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-white/85">
                       {minutos(c.segundo)}
